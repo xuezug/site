@@ -197,6 +197,19 @@ Workers Builds（Cloudflare 控制台连接 GitHub 仓库）填：
 如果仍用 Pages：Build output directory 填 `dist`，**HTML handling 选 Drop trailing slash**，
 然后用 `CF_PAGES_PROJECT=<项目名> npm run deploy:pages`（`scripts/deploy.mjs` 会先校验产物）。
 
+### 腾讯云 EdgeOne Pages
+
+EdgeOne 的 React Router 预设默认找 `build/client`，而本站输出到 `dist/`（`postbuild` 已拍平）。
+根目录的 `edgeone.json` 用 `"outputDirectory": "./dist"` 覆盖该预设：
+
+| 设置 | 值 |
+| --- | --- |
+| Build command | `npm run build` |
+| Output directory | `dist`（由 `edgeone.json` 指定） |
+
+`SITE_URL` 同样应在 EdgeOne 项目的构建环境变量里配置；未配置时回退到
+`https://bl.cracklewis.site`，canonical / sitemap / robots 都会用这个域名。
+
 
 ### 环境变量
 
